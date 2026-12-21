@@ -48,7 +48,7 @@
     // Validar archivo y extensión
     if (
       !rom ||
-      !/^roms\/[^/]+\.(z64|n64|v64|gbc|gb|gba)$/i.test(rom)
+      !/^roms\/[^/]+\.(z64|n64|v64|gbc|gb|gba|nes|sfc|smc)$/i.test(rom)
     ) {
       document.body.innerHTML =
         "<h2 style='color:white'>Juego no configurado o enlace inválido</h2>";
@@ -80,6 +80,19 @@
       case "v64":
         core = "mupen64plus_next";
         controls = "n64";
+        break;
+
+      // Nintendo NES
+      case "nes":
+        core = "fceumm";
+        controls = "nes";
+        break;
+
+      // Super Nintendo SNES
+      case "sfc":
+      case "smc":
+        core = "snes9x";
+        controls = "snes";
         break;
 
     }
